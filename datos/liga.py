@@ -3,6 +3,7 @@ import sqlite3
 from pathlib import Path
 
 RAIZ = Path(__file__).parent
+ANCHO_EQUIPO = 12
 
 
 def cargar(ruta_csv=RAIZ / "data" / "partidos.csv"):
@@ -37,6 +38,26 @@ def goles_por_fecha(base):
     return consultar(base, "goles_por_fecha")
 
 
+def posiciones(base: sqlite3.Connection) -> list[tuple]:
+    """Devuelve la tabla de posiciones: equipo, pj, g, e, p, gf, gc, dg, pts."""
+    return consultar(base, "posiciones")
+
+
+def imprimir_posiciones(base: sqlite3.Connection) -> None:
+    """Imprime la tabla de posiciones, una línea por equipo."""
+    print("Tabla de posiciones")
+    tabla = posiciones(base)
+    for puesto, fila in enumerate(tabla, start=1):
+        equipo, pj, g, e, p, gf, gc, dg, pts = fila
+        print(
+            f"{puesto}. {equipo:<{ANCHO_EQUIPO}} PJ {pj}  G {g}  E {e}  P {p}"
+            f"  GF {gf}  GC {gc}  DG {dg:+d}  Pts {pts}"
+        )
+
+
 if __name__ == "__main__":
-    for fecha, goles in goles_por_fecha(cargar()):
+    base = cargar()
+    for fecha, goles in goles_por_fecha(base):
         print(f"Fecha {fecha}: {goles} goles")
+    print()
+    imprimir_posiciones(base)
