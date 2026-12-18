@@ -32,7 +32,7 @@ tests/        pytest
 
 ## SQL
 
-- Palabras clave en MAYÚSCULA, una cláusula por línea.
+- Palabras clave en minusculas, una cláusula por línea.
 - Siempre columnas explícitas; prohibido `SELECT *`.
 - Siempre alias con `AS`. Parámetros con `?`, nunca concatenar strings.
 - Partidos sin jugar tienen goles `NULL`: se tratan explícitamente.
